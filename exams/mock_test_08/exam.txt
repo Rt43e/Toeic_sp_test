@@ -1,0 +1,50 @@
+# TOEIC Speaking Mock Test File
+TITLE: 모의고사 08 — 출퇴근 & 교통
+
+[Q1]
+Attention, Metro Line Two commuters. Due to scheduled signal upgrades this Sunday morning, trains between Downtown Station and Eastside Terminal will run every fifteen minutes instead of the usual five minutes until 11:00 A.M. Free shuttle buses will also operate outside each affected station.
+
+[Q2]
+Switch to EcoRide Bike Share for a faster, greener daily commute! With over eighty docking stations across the city center, you can pick up an electric bike anytime using our mobile app. New riders can purchase a monthly unlimited pass for just nineteen dollars during our spring promotion.
+
+[Q3]
+IMAGE: q3.jpg
+
+[Q4]
+IMAGE: q4.jpg
+
+[PART3_INTRO]
+Imagine that a city transportation department is conducting a survey about daily commuting.
+
+[Q5]
+How do you usually commute to work or school, and how long does your trip take?
+
+[Q6]
+What do you usually do while commuting — such as listening to music, reading, or checking your phone?
+
+[Q7]
+What improvements would encourage more people in your city to use public transportation instead of driving?
+
+[PART4_INFO]
+IMAGE: part4_info.png
+TEXT:
+Airport Express Shuttle Timetable
+Route: City Center Terminal <-> International Airport (Non-stop, 40 mins)
+05:30 AM | First Morning Shuttle | Bay 3 ($14 one-way)
+06:00 AM - 09:00 PM | Regular Daytime Service | Departs every 30 mins
+09:30 PM | Late Evening Shuttle | Bay 3 ($14 one-way)
+10:30 PM | Final Night Shuttle | Bay 3 ($16 night fare)
+Round-Trip Ticket | Valid for 30 days from purchase | $24 (Save $4)
+Note: Passengers are allowed up to 2 large suitcases free of charge; Wi-Fi is available onboard.
+
+[Q8]
+Hello, I need to take the Airport Express Shuttle. How long does the ride take, and which bay does it leave from?
+
+[Q9]
+I heard that a one-way ticket on the final 10:30 PM shuttle costs $14. Is that correct?
+
+[Q10]
+Could you give me all the ticket pricing options and baggage rules for the shuttle?
+
+[Q11]
+Some cities have introduced car-free zones in downtown areas to reduce traffic and pollution. Do you think this is a good idea? Give specific reasons and examples to support your opinion.

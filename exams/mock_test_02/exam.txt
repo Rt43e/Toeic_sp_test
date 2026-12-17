@@ -1,0 +1,51 @@
+# TOEIC Speaking Mock Test File
+TITLE: 모의고사 02 — 여행 & 공항
+
+[Q1]
+Attention, visitors to Riverside Botanical Garden. The guided greenhouse tour will begin in ten minutes at the North Fountain entrance. Please note that food and beverages are not allowed inside the tropical conservatory, though bottled water is permitted. Maps and audio guides are available at the ticket booth.
+
+[Q2]
+Welcome aboard Pacific Rail Express heading to Seattle. Our dining car is located in Car Four and serves hot meals, freshly brewed coffee, and light snacks throughout the journey. Free wireless internet is available in all passenger cars. Please keep your ticket handy for inspection after we depart.
+
+[Q3]
+IMAGE: q3.jpg
+
+[Q4]
+IMAGE: q4.jpg
+
+[PART3_INTRO]
+Imagine that a travel agency is doing research in your country. You have agreed to answer some questions about your vacation preferences.
+
+[Q5]
+How often do you travel for leisure, and where did you go on your most recent trip?
+
+[Q6]
+When you travel, do you prefer staying in a hotel or renting a local house? Why?
+
+[Q7]
+What are the advantages of planning a travel itinerary in advance compared to being spontaneous?
+
+[PART4_INFO]
+IMAGE: part4_info.png
+TEXT:
+Green Valley Guided Day Tour
+Date: Saturday, May 18  |  Departure Point: Central Station Gate B
+08:00 AM | Bus Departure from Central Station | Guide: David Park
+09:45 AM | Arrival at Silver Lake Lookout | 45-min photo stop
+11:00 AM | Historic Old Mill Walking Tour | Included in ticket
+12:30 PM | Lunch at Pinecrest Restaurant | Vegetarian options available
+02:15 PM | Boat Cruise on Emerald River | Optional ($25 extra)
+04:30 PM | Return Bus to Central Station | Arrives approx. 6:15 PM
+Note: The boat cruise is optional and requires an additional $25 fee on site.
+
+[Q8]
+Hello, I booked the Green Valley Guided Day Tour. What time does the bus leave, and where is the departure point?
+
+[Q9]
+Is the Emerald River boat cruise included in the standard tour ticket price?
+
+[Q10]
+Could you tell me all the activities scheduled before lunch?
+
+[Q11]
+Some people prefer traveling in a large tour group, while others prefer traveling alone or with one close companion. Which do you prefer, and why? Use specific reasons and examples to support your answer.

@@ -1,0 +1,53 @@
+# TOEIC Speaking Mock Test File
+TITLE: 모의고사 01 — 비즈니스 & 오피스
+
+[Q1]
+Good evening, passengers. This is the final boarding call for Flight 382 to Chicago. All remaining passengers should proceed to Gate 14 immediately. Please have your boarding pass, your photo identification, and your carry-on items ready for inspection. Once the doors are closed, we will be unable to accept any additional passengers.
+
+[Q2]
+Thank you for calling Apex Office Solutions, your trusted partner for modern workspace furniture. Our showroom is open Monday through Saturday from 9:00 A.M. to 6:30 P.M. This month only, enjoy a twenty percent discount on all ergonomic chairs and standing desks. Press one to speak with a sales representative, or visit our website to schedule a free consultation.
+
+[Q3]
+IMAGE: q3.jpg
+
+[Q4]
+IMAGE: q4.jpg
+
+[PART3_INTRO]
+Imagine that a business magazine is conducting a survey in your country. You have agreed to participate in a telephone interview about workplace habits.
+
+[Q5]
+How do you usually organize your daily tasks at work or school, and what tools do you use?
+
+[Q6]
+Do you prefer working independently or collaborating in a team? Why?
+
+[Q7]
+What qualities do you think make a great manager or team leader?
+
+[PART4_INFO]
+IMAGE: part4_info.png
+TEXT:
+Annual Tech Leadership Conference
+Date: October 15  |  Venue: Grand Horizon Hotel  |  Registration Fee: $120
+08:30 - 09:30 AM | Registration & Morning Coffee | Main Lobby
+09:30 - 11:00 AM | Keynote: Future of AI Workplaces | Dr. Sarah Kim (Hall A)
+11:15 - 12:30 PM | Cybersecurity Best Practices | Mark Jensen (Room 202)
+12:30 - 01:30 PM | Networking Lunch Buffet | Garden Terrace
+01:30 - 03:00 PM | Cloud Migration Case Studies | Elena Morales (Room 204)
+03:15 - 04:30 PM | Closing Panel & Q&A | Hall A (All Speakers)
+Note: The Keynote Speech was moved from 10:00 AM to 9:30 AM.
+
+[Q8]
+Hi, I'm calling about the Annual Tech Leadership Conference. Where is it being held, and how much is the registration fee?
+
+[Q9]
+I heard that Dr. Sarah Kim's keynote speech starts at 10:00 AM. Is that still correct?
+
+[Q10]
+Could you give me all the details about the sessions taking place after lunch?
+
+[Q11]
+Do you agree or disagree with the following statement?
+"Working from home is more productive than working in a traditional office."
+Give specific reasons and examples to support your opinion.

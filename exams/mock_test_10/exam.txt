@@ -1,0 +1,51 @@
+# TOEIC Speaking Mock Test File
+TITLE: 모의고사 10 — 행사 & 컨퍼런스
+
+[Q1]
+Good morning, everyone, and welcome to the Global Career Expo. Over seventy leading companies from technology, finance, and healthcare are here today in the Main Exhibition Hall. Be sure to stop by Booth Twelve for free resume reviews and professional headshot photos between 10:00 A.M. and 3:00 P.M.
+
+[Q2]
+Thank you for choosing Horizon Grand Hotel. Checkout time is 11:00 A.M., though late checkout until 1:00 P.M. can be arranged through the front desk based on availability. Complimentary luggage storage is available for all departing guests, and our airport shuttle departs from the main entrance every hour on the hour.
+
+[Q3]
+IMAGE: q3.jpg
+
+[Q4]
+IMAGE: q4.jpg
+
+[PART3_INTRO]
+Imagine that a career development center is conducting interviews about job searching and networking.
+
+[Q5]
+Have you ever attended a career fair, conference, or networking event? What was it like?
+
+[Q6]
+When looking for a new job, which matters more to you: a high salary or work-life balance? Why?
+
+[Q7]
+What advice would you give to someone preparing for an important job interview?
+
+[PART4_INFO]
+IMAGE: part4_info.png
+TEXT:
+Global Career & Hiring Expo — Interview Schedule
+Date: Friday, September 26  |  Venue: Metro Convention Center, Hall C
+09:00 - 10:00 AM | Check-in & Badge Pickup | Hall C Entrance
+10:00 - 11:00 AM | Seminar: Acing Technical Interviews | Room 101 (HR Panel)
+11:30 - 01:00 PM | On-Site Speed Interviews (Tech) | Booths 1 - 20
+01:00 - 02:00 PM | Lunch Break & Open Networking | Atrium Cafe
+02:00 - 03:30 PM | On-Site Speed Interviews (Finance) | Booths 21 - 35
+03:45 - 04:45 PM | Portfolio & Resume Clinic | Room 102 (1-on-1)
+Note: Bring at least 5 printed copies of your resume for on-site interviews.
+
+[Q8]
+Hello, I'm calling about the Global Career Expo on September 26. Where is it being held, and what time does check-in begin?
+
+[Q9]
+Do I only need a digital copy of my resume on my phone for the on-site interviews?
+
+[Q10]
+Could you tell me all the sessions and interview slots happening in the afternoon after 2:00 PM?
+
+[Q11]
+Some people prefer to work for a large multinational corporation, while others prefer working at a small startup company. Which do you prefer, and why? Support your answer with specific reasons and examples.

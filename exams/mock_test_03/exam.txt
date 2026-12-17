@@ -1,0 +1,52 @@
+# TOEIC Speaking Mock Test File
+TITLE: 모의고사 03 — 쇼핑 & 리테일
+
+[Q1]
+Welcome to Oakwood Department Store's annual autumn clearance event! Today through Sunday, save up to forty percent on winter coats, knitwear, and leather boots on the third floor. Loyalty members receive an extra ten percent off at checkout. Visit the customer service desk on the ground floor to sign up for free.
+
+[Q2]
+Hello, this is a reminder from Bright Smile Dental Clinic confirming your routine checkup with Dr. Patel tomorrow at 2:30 P.M. Please arrive fifteen minutes early to update your insurance information. If you need to reschedule or cancel your appointment, kindly call our office at least twenty-four hours in advance.
+
+[Q3]
+IMAGE: q3.jpg
+
+[Q4]
+IMAGE: q4.jpg
+
+[PART3_INTRO]
+Imagine that a retail research company is interviewing consumers in your country about their shopping habits.
+
+[Q5]
+How often do you shop online, and what kinds of items do you usually buy?
+
+[Q6]
+Do you usually read customer reviews before purchasing a product? Why or why not?
+
+[Q7]
+What are the advantages and disadvantages of shopping at large shopping malls compared to small local stores?
+
+[PART4_INFO]
+IMAGE: part4_info.png
+TEXT:
+Harborfront Farmers & Craft Market
+Every Sunday  |  09:00 AM - 04:00 PM  |  Pier 7 Plaza (Free Entry)
+Zone A (North) | Organic Produce & Fresh Fruit | 18 Local Farms
+Zone B (Center) | Artisan Bakery & Specialty Coffee | Live Acoustic Music 11 AM
+Zone C (South) | Handmade Pottery, Candles & Jewelry | 22 Local Artists
+11:30 AM - 12:30 PM | Cooking Demo: Seasonal Salads | Chef Laura Gomez (Stage)
+02:00 PM - 03:00 PM | Kids' Herb Planting Workshop | Zone A Pavilion ($5)
+Note: Parking at Pier 7 Garage is free for the first 2 hours with a market stamp.
+
+[Q8]
+Hi, I'm planning to visit the Harborfront Farmers Market this Sunday. What are the opening hours, and is there an admission fee?
+
+[Q9]
+I heard that parking at Pier 7 Garage is free all day without any conditions. Is that right?
+
+[Q10]
+Can you tell me about all the special events or workshops happening at the market during the day?
+
+[Q11]
+Do you agree or disagree with the following statement?
+"Online shopping will eventually replace physical retail stores completely."
+Use specific reasons and examples to support your opinion.

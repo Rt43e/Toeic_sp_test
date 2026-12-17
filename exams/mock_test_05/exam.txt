@@ -1,0 +1,52 @@
+# TOEIC Speaking Mock Test File
+TITLE: 모의고사 05 — 건강 & 피트니스
+
+[Q1]
+Good afternoon, members of Summit Fitness Club. Please be advised that the indoor swimming pool will be closed for routine maintenance this Wednesday from 1:00 P.M. to 5:00 P.M. All group exercise studios, weightlifting areas, and locker rooms will operate normally. We apologize for any inconvenience and appreciate your cooperation.
+
+[Q2]
+Thank you for tuning in to Metro Morning Weather. Today will start off cool and breezy with temperatures around twelve degrees, rising to a pleasant twenty-one degrees by mid-afternoon. Clear skies are expected all weekend, making it ideal weather for outdoor sports and family picnics.
+
+[Q3]
+IMAGE: q3.jpg
+
+[Q4]
+IMAGE: q4.jpg
+
+[PART3_INTRO]
+Imagine that a health magazine is interviewing readers in your country about exercise and wellness routines.
+
+[Q5]
+How many days a week do you usually exercise, and what kind of physical activity do you do?
+
+[Q6]
+Do you prefer exercising indoors at a gym or outdoors in a park? Why?
+
+[Q7]
+What can employers do to encourage their employees to stay healthy and active?
+
+[PART4_INFO]
+IMAGE: part4_info.png
+TEXT:
+Community Wellness & Fitness Fair
+Date: Sunday, April 12  |  Venue: Lakeside Recreation Center
+09:00 - 10:00 AM | Sunrise Yoga for Beginners | Outdoor Lawn (Bring mat)
+10:30 - 11:30 AM | Nutrition Talk: Healthy Meal Prep | Auditorium (Dr. Lin)
+11:45 - 12:45 PM | Free Blood Pressure & BMI Check | Wellness Booths 1-4
+01:30 - 02:30 PM | High-Intensity Cardio Class | Studio B (Coach Alex)
+03:00 - 04:00 PM | 5K Fun Walk Around the Lake | Starts at Main Gate
+Note: Yoga mats are NOT provided; participants must bring their own.
+
+[Q8]
+Hi, I'd like to attend the Community Wellness Fair. When and where is it taking place?
+
+[Q9]
+If I join the Sunrise Yoga class at 9:00 AM, will the center provide a yoga mat for me?
+
+[Q10]
+Could you tell me about all the afternoon activities starting after 1:00 PM?
+
+[Q11]
+Do you agree or disagree with the following statement?
+"Maintaining a balanced diet is more important for good health than exercising regularly."
+Use specific reasons and examples to explain your opinion.

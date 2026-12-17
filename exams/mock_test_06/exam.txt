@@ -1,0 +1,50 @@
+# TOEIC Speaking Mock Test File
+TITLE: 모의고사 06 — 외식 & 요리
+
+[Q1]
+Thank you for calling Bella Vista Italian Bistro. Our kitchen is open Tuesday through Sunday for lunch and dinner, and we are closed on Mondays. For parties of six or more, we strongly recommend making a reservation online at least two days in advance. Private dining rooms are also available for celebrations.
+
+[Q2]
+Fresh Harvest Meal Delivery brings chef-prepared, nutritious dinners straight to your doorstep. Simply choose from twelve rotating recipes each week, and every ingredient arrives pre-measured and ready to cook in under twenty minutes. Enter promo code FRESH30 to save thirty percent on your first box.
+
+[Q3]
+IMAGE: q3.jpg
+
+[Q4]
+IMAGE: q4.jpg
+
+[PART3_INTRO]
+Imagine that a food and lifestyle research group is conducting a telephone interview about dining and cooking habits.
+
+[Q5]
+How often do you cook meals at home compared to eating out at restaurants?
+
+[Q6]
+What factors are most important to you when choosing a restaurant — food quality, price, or atmosphere?
+
+[Q7]
+Why do you think food delivery apps have become so popular in recent years?
+
+[PART4_INFO]
+IMAGE: part4_info.png
+TEXT:
+Culinary Arts Evening Classes — Spring Term
+Venue: Taste Studio Kitchen  |  All ingredients & aprons included
+Monday (6:30 PM) | Handmade Pasta & Sauces | Chef Marco ($65)
+Wednesday (6:30 PM) | Thai Street Food Favorites | Chef Niran ($60)
+Thursday (7:00 PM) | French Pastry & Croissants | Chef Claire ($75)
+Saturday (11:00 AM) | Knife Skills & Basic Sauces | Chef Marco ($55)
+Saturday (3:00 PM) | Plant-Based Gourmet Dinners | Chef Maya ($60)
+Note: Chef Marco's Monday Pasta class is currently SOLD OUT (waitlist only).
+
+[Q8]
+Hello, I'm interested in taking a cooking class at Taste Studio Kitchen. Do I need to bring my own ingredients or apron?
+
+[Q9]
+I'd like to sign up for the Handmade Pasta class on Monday evening. Are there still seats available?
+
+[Q10]
+Could you tell me all the details about the classes taught on Saturday?
+
+[Q11]
+Some people think cooking at home is a skill every adult should master, while others feel it is unnecessary with so many convenient dining options available today. What is your opinion? Support your answer with specific examples.

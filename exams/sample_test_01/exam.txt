@@ -1,0 +1,53 @@
+# TOEIC Speaking Mock Test File
+# 메모장으로 자유롭게 수정할 수 있습니다. [Q1]~[Q11] 또는 Q1. 형식 모두 지원됩니다.
+TITLE: 실전 모의고사 01 (샘플)
+
+[Q1]
+Good evening, passengers. This is the final boarding call for Flight 382 to Chicago. All remaining passengers should proceed to Gate 14 immediately. Please have your boarding pass, your photo identification, and your carry-on items ready for inspection. Once the doors are closed, we will be unable to accept any additional passengers.
+
+[Q2]
+Welcome to the City Art Museum. Before we begin our guided tour of the modern sculpture exhibition, please remember that flash photography is not permitted inside the galleries. Audio guides are available free of charge at the information desk near the main entrance. We hope you enjoy your visit today.
+
+[Q3]
+IMAGE: q3.png
+
+[Q4]
+IMAGE: q4.png
+
+[PART3_INTRO]
+Imagine that a marketing firm is doing research in your country. You have agreed to participate in a telephone interview about shopping habits.
+
+[Q5]
+How often do you shop online, and what types of products do you usually buy?
+
+[Q6]
+Do you prefer shopping alone or with friends? Why?
+
+[Q7]
+What are the advantages and disadvantages of shopping at large department stores compared to small local shops?
+
+[PART4_INFO]
+IMAGE: part4_info.png
+TEXT:
+Annual Tech Workshop Schedule
+Date: October 15 | Location: Grand Hotel
+09:00 AM - 10:00 AM: Registration & Coffee (Lobby)
+10:00 AM - 11:30 AM: Keynote Speech by Dr. Sarah Kim (Main Hall)
+12:00 PM - 01:00 PM: Lunch Buffet (Dining Room)
+01:00 PM - 02:30 PM: AI Trends Panel Discussion (Room A)
+03:00 PM - 04:00 PM: Cloud Security Workshop (Room B)
+04:00 PM - 05:00 PM: Networking Session (Lobby)
+
+[Q8]
+Hi, I'm calling about the Annual Tech Workshop. Where is the event being held, and what time does registration start?
+
+[Q9]
+I heard that Dr. Sarah Kim's keynote speech starts at 9:30 AM. Is that right?
+
+[Q10]
+Could you tell me all the sessions that are taking place in the afternoon?
+
+[Q11]
+Do you agree or disagree with the following statement?
+"Working from home is more productive than working in an office."
+Use specific reasons and examples to support your opinion.

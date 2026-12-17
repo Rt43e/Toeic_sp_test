@@ -1,0 +1,52 @@
+# TOEIC Speaking Mock Test File
+TITLE: 모의고사 07 — 문화 & 여가
+
+[Q1]
+Welcome to the Metropolitan Film Festival! Tonight's opening screening of 'Northern Lights' will begin promptly at 7:30 P.M. in Theater One. Please silence all mobile phones and refrain from recording during the film. Following the movie, there will be a twenty-minute question-and-answer session with the director.
+
+[Q2]
+The City Art Museum is proud to present 'Colors of the Coast,' a special exhibition featuring over sixty oil paintings and watercolors from renowned contemporary artists. Admission is free for students with valid identification, and guided gallery talks are held daily at 11:00 A.M. and 3:00 P.M.
+
+[Q3]
+IMAGE: q3.jpg
+
+[Q4]
+IMAGE: q4.jpg
+
+[PART3_INTRO]
+Imagine that a cultural arts foundation is doing a survey about how people spend their free time.
+
+[Q5]
+What do you usually enjoy doing on weekends to relax and recharge?
+
+[Q6]
+Do you prefer watching movies at a cinema or streaming them at home? Why?
+
+[Q7]
+How important do you think it is for cities to invest in public museums, parks, and concert halls?
+
+[PART4_INFO]
+IMAGE: part4_info.png
+TEXT:
+Summer Music & Arts Festival — Main Stage
+Date: July 20  |  Location: Harbor Park  |  Gates open at 1:00 PM
+02:00 - 03:00 PM | Youth Symphony Orchestra | Main Stage
+03:30 - 04:30 PM | Blue Note Jazz Quartet | Main Stage
+05:00 - 06:00 PM | Indie Folk Band: The Lanterns | Main Stage
+06:30 - 07:30 PM | Local Dance Showcase | Pavilion Stage
+08:00 - 09:30 PM | Headliner: Midnight Echo | Main Stage + Fireworks
+Note: Outside alcohol and glass bottles are prohibited; lawn chairs and blankets are welcome.
+
+[Q8]
+Hi, I'm calling about the Summer Music Festival on July 20. Where is it located, and what time do the gates open?
+
+[Q9]
+Can I bring my own folding lawn chair and a glass water bottle into the park?
+
+[Q10]
+Could you tell me all the performances scheduled on the Main Stage before 6:00 PM?
+
+[Q11]
+Do you agree or disagree with the following statement?
+"Having a creative hobby is essential for reducing stress in modern life."
+Give specific reasons and examples to support your opinion.

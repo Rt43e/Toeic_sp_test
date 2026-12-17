@@ -1,0 +1,52 @@
+# TOEIC Speaking Mock Test File
+TITLE: 모의고사 09 — 홈 & 라이프스타일
+
+[Q1]
+Notice to all residents of Parkview Apartments. Annual fire alarm testing will take place this Friday between 10:00 A.M. and 12:00 P.M. During this time, alarms may sound briefly on each floor. Technicians will not need to enter individual apartments. Thank you for your understanding and cooperation.
+
+[Q2]
+Looking to refresh your living space this season? HomeCraft Interior Design offers affordable room makeovers tailored to your style and budget. Whether you need smart storage for a small apartment or a complete kitchen renovation, book a virtual consultation today and receive a complimentary 3D layout.
+
+[Q3]
+IMAGE: q3.jpg
+
+[Q4]
+IMAGE: q4.jpg
+
+[PART3_INTRO]
+Imagine that a housing and lifestyle magazine is interviewing people about where and how they live.
+
+[Q5]
+What is your favorite room or area in your home, and why do you like spending time there?
+
+[Q6]
+Would you rather live in a busy downtown apartment or a quiet suburban house? Why?
+
+[Q7]
+What features do you consider most important when choosing a neighborhood to live in?
+
+[PART4_INFO]
+IMAGE: part4_info.png
+TEXT:
+Oakridge Apartment Complex — Resident Services
+Management Office Hours: Mon-Fri 9:00 AM - 6:00 PM  |  Sat 10:00 AM - 2:00 PM
+Package Lockers | 24/7 Access with Resident Keycard | Lobby Level
+Fitness Center | 06:00 AM - 11:00 PM Daily | 2nd Floor (Free)
+Rooftop Lounge | 09:00 AM - 10:00 PM (Reserve for parties) | 12th Floor ($50 deposit)
+Guest Parking | Max 48 hours per visit (Register plate) | Underground Level B2
+Recycling Pickup | Every Tuesday & Friday Morning | Service Hallway
+Note: The Management Office is CLOSED on Sundays and public holidays.
+
+[Q8]
+Hi, I'm a new resident at Oakridge Apartments. What are the management office hours on Saturday?
+
+[Q9]
+My friend is visiting for the weekend. Can they park in Underground Level B2 for four days straight?
+
+[Q10]
+Could you tell me all the details about the Fitness Center and the Rooftop Lounge?
+
+[Q11]
+Do you agree or disagree with the following statement?
+"Living alone for at least a few years is an important experience for young adults."
+Use specific reasons and examples to support your opinion.

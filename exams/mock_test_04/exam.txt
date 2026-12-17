@@ -1,0 +1,50 @@
+# TOEIC Speaking Mock Test File
+TITLE: 모의고사 04 — 도서관 & 학습
+
+[Q1]
+Good morning, students and faculty. The Westview University Library will extend its operating hours during final exam week. Beginning Monday, the main reading room and study pods on the second floor will remain open until midnight. Please remember to reserve group study rooms online at least one day ahead.
+
+[Q2]
+Are you looking to improve your public speaking skills? Join the Downtown Communication Club every Thursday evening at 7:00 P.M. at the Maple Street Community Center. Our supportive workshops help members build confidence for job interviews and business presentations. First-time guests are always welcome free of charge.
+
+[Q3]
+IMAGE: q3.jpg
+
+[Q4]
+IMAGE: q4.jpg
+
+[PART3_INTRO]
+Imagine that an education organization is doing a survey about how adults continue learning new skills.
+
+[Q5]
+When was the last time you learned a new skill or took a class, and what was it?
+
+[Q6]
+Do you prefer studying in a quiet place like a library or in a lively coffee shop? Why?
+
+[Q7]
+What do you think is the most effective way to learn a foreign language as an adult?
+
+[PART4_INFO]
+IMAGE: part4_info.png
+TEXT:
+City Public Library — Fall Workshop Series
+Location: Central Branch, 3rd Floor  |  Advance registration required
+Tue, Nov 5 (6:00 PM) | Intro to Python Programming | Computer Lab A (Free)
+Thu, Nov 7 (5:30 PM) | Resume Writing & Career Tips | Room 304 (Free)
+Sat, Nov 9 (10:00 AM) | Digital Photography Basics | Media Studio ($15 fee)
+Sat, Nov 9 (2:00 PM) | Book Club: Modern Biographies | Reading Lounge (Free)
+Tue, Nov 12 (6:00 PM) | Personal Finance & Budgeting | Room 304 (Free)
+Note: Laptops are provided for the Python workshop; bring your own camera for Photography.
+
+[Q8]
+Hello, I'm calling about the library's Fall Workshop Series. Where are the workshops held, and do I need to register in advance?
+
+[Q9]
+I was told that all of the workshops in the series are completely free of charge. Is that true?
+
+[Q10]
+I'm only available on Saturday, November 9. Could you tell me everything scheduled for that day?
+
+[Q11]
+Some people believe that online courses are just as effective as traditional in-person classes, while others disagree. What is your opinion? Support your view with specific reasons and examples.
