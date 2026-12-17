@@ -109,28 +109,51 @@ def _decode_to_float32(audio_path: Path, sample_rate: int = CROWD_SAMPLE_RATE) -
 
 
 class CrowdNoiseManager:
-    """Dynamically mixes 65-second non-repeating randomized multi-speaker exam-hall audio."""
+    """Dynamically mixes 65-second non-repeating randomized multi-speaker exam-hall audio without blocking."""
 
     def __init__(self, cache_dir: Path, tts_manager: TTSManager) -> None:
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.tts_manager = tts_manager
-        self._lock = threading.Lock()
+        self._pcm_lock = threading.Lock()
         self._pcm_cache: Dict[Tuple[str, str], np.ndarray] = {}
 
     def _get_clip_pcm(self, voice: str, text: str) -> Optional[np.ndarray]:
         key = (voice, text)
-        if key in self._pcm_cache:
-            return self._pcm_cache[key]
+        with self._pcm_lock:
+            cached = self._pcm_cache.get(key)
+        if cached is not None:
+            return cached
+
+        # Network TTS call happens OUTSIDE any lock so it never blocks other threads!
         clip_path = self.tts_manager.synthesize(text, voice=voice)
         if not clip_path or not clip_path.exists():
             return None
         try:
             pcm = _decode_to_float32(clip_path)
-            self._pcm_cache[key] = pcm
+            with self._pcm_lock:
+                self._pcm_cache[key] = pcm
             return pcm
         except Exception:
             return None
+
+    def get_existing_crowd_audio(self, part_num: int, question_text: str = "") -> Optional[Path]:
+        """Instant (0ms) lookup for an already-generated crowd WAV on disk."""
+        p = part_num if part_num in PART_SENTENCE_POOL else 1
+        if p == 1 and question_text.strip():
+            digest = hashlib.sha256(question_text.strip().encode("utf-8")).hexdigest()[:10]
+            dyn_wav = self.cache_dir / f"p1_dyn_{digest}.wav"
+            if dyn_wav.exists() and dyn_wav.stat().st_size > 1024:
+                return dyn_wav
+        live_wav = self.cache_dir / f"part{p}_crowd_live.wav"
+        if live_wav.exists() and live_wav.stat().st_size > 1024:
+            return live_wav
+        # Fallback to any existing crowd WAV so audio starts immediately if another part is already cached
+        existing = sorted(self.cache_dir.glob("*.wav"))
+        for candidate in existing:
+            if candidate.stat().st_size > 1024:
+                return candidate
+        return None
 
     def get_crowd_audio(
         self,
@@ -142,89 +165,90 @@ class CrowdNoiseManager:
         p = part_num if part_num in PART_SENTENCE_POOL else 1
         target_samples = int(max(15.0, duration_seconds) * CROWD_SAMPLE_RATE)
 
-        with self._lock:
-            mix = np.zeros(target_samples, dtype=np.float32)
-            any_track = False
-            pool = list(PART_SENTENCE_POOL[p])
+        mix = np.zeros(target_samples, dtype=np.float32)
+        any_track = False
+        pool = list(PART_SENTENCE_POOL[p])
 
-            # Ensure Part 1 uses the exact current reading passage first for every speaker!
-            has_dyn_p1 = p == 1 and bool(question_text.strip())
-            dyn_text = question_text.strip()
+        has_dyn_p1 = p == 1 and bool(question_text.strip())
+        dyn_text = question_text.strip()
 
-            for sp_idx, (voice, base_gain) in enumerate(SPEAKER_PROFILES):
-                # Randomized natural start offset (0.1s .. 1.9s)
-                cursor = int(random.uniform(0.08 + sp_idx * 0.22, 0.45 + sp_idx * 0.35) * CROWD_SAMPLE_RATE)
+        for sp_idx, (voice, base_gain) in enumerate(SPEAKER_PROFILES):
+            cursor = int(random.uniform(0.08 + sp_idx * 0.22, 0.45 + sp_idx * 0.35) * CROWD_SAMPLE_RATE)
 
-                # Pick a randomized sequence of sentences for this speaker
-                sp_sentences = list(pool)
-                random.shuffle(sp_sentences)
-                if has_dyn_p1:
-                    sp_sentences = [dyn_text] + sp_sentences
-
-                # Limit unique TTS syntheses per speaker to 3 clips (fast!) then reshuffle them with random pauses
-                chosen_texts = sp_sentences[:3]
-                clips: List[np.ndarray] = []
-                for txt in chosen_texts:
-                    pcm = self._get_clip_pcm(voice, txt)
-                    if pcm is not None and pcm.size > 0:
-                        clips.append(pcm)
-
-                if not clips:
-                    continue
-
-                any_track = True
-                clip_idx = 0
-                while cursor < target_samples:
-                    pcm = clips[clip_idx % len(clips)]
-                    clip_idx += 1
-                    if clip_idx >= len(clips):
-                        random.shuffle(clips)
-
-                    gain = base_gain * random.uniform(0.88, 1.12)
-                    end = min(target_samples, cursor + pcm.size)
-                    seg_len = end - cursor
-                    if seg_len > 0:
-                        mix[cursor:end] += pcm[:seg_len] * gain
-
-                    # Natural breathing / thinking pause (0.35s .. 1.45s) between sentences
-                    pause_samples = int(random.uniform(0.35, 1.45) * CROWD_SAMPLE_RATE)
-                    cursor = end + pause_samples
-
-            if not any_track:
-                rng = np.random.default_rng()
-                mix = rng.normal(0.0, 0.015, size=target_samples).astype(np.float32)
-            else:
-                rng = np.random.default_rng()
-                mix += rng.normal(0.0, 0.004, size=target_samples).astype(np.float32)
-
-            peak = float(np.max(np.abs(mix)))
-            if peak > 0.001:
-                mix = mix * (0.80 / peak)
-
-            fade = min(int(0.2 * CROWD_SAMPLE_RATE), mix.size // 4)
-            if fade > 1:
-                ramp = np.linspace(0.0, 1.0, fade, dtype=np.float32)
-                mix[:fade] *= ramp
-                mix[-fade:] *= ramp[::-1]
-
-            # Write to a unique rolling file per part so pygame reloads the fresh randomized mix cleanly
+            sp_sentences = list(pool)
+            random.shuffle(sp_sentences)
             if has_dyn_p1:
-                digest = hashlib.sha256(dyn_text.encode("utf-8")).hexdigest()[:10]
-                out_wav = self.cache_dir / f"p1_dyn_{digest}.wav"
-            else:
-                out_wav = self.cache_dir / f"part{p}_crowd_live.wav"
+                sp_sentences = [dyn_text] + sp_sentences
 
-            pcm_i16 = np.clip(mix * 32767.0, -32768, 32767).astype(np.int16)
-            with wave.open(str(out_wav), "wb") as wf:
-                wf.setnchannels(1)
-                wf.setsampwidth(2)
-                wf.setframerate(CROWD_SAMPLE_RATE)
-                wf.writeframes(pcm_i16.tobytes())
+            # 2-3 clips per speaker keeps synthesis fast while providing plenty of variety across 5 speakers
+            chosen_texts = sp_sentences[:2] if has_dyn_p1 else sp_sentences[:3]
+            clips: List[np.ndarray] = []
+            for txt in chosen_texts:
+                pcm = self._get_clip_pcm(voice, txt)
+                if pcm is not None and pcm.size > 0:
+                    clips.append(pcm)
 
-            return out_wav
+            if not clips:
+                continue
+
+            any_track = True
+            clip_idx = 0
+            while cursor < target_samples:
+                pcm = clips[clip_idx % len(clips)]
+                clip_idx += 1
+                if clip_idx >= len(clips):
+                    random.shuffle(clips)
+
+                gain = base_gain * random.uniform(0.88, 1.12)
+                end = min(target_samples, cursor + pcm.size)
+                seg_len = end - cursor
+                if seg_len > 0:
+                    mix[cursor:end] += pcm[:seg_len] * gain
+
+                pause_samples = int(random.uniform(0.35, 1.45) * CROWD_SAMPLE_RATE)
+                cursor = end + pause_samples
+
+        if not any_track:
+            rng = np.random.default_rng()
+            mix = rng.normal(0.0, 0.015, size=target_samples).astype(np.float32)
+        else:
+            rng = np.random.default_rng()
+            mix += rng.normal(0.0, 0.004, size=target_samples).astype(np.float32)
+
+        peak = float(np.max(np.abs(mix)))
+        if peak > 0.001:
+            mix = mix * (0.80 / peak)
+
+        fade = min(int(0.2 * CROWD_SAMPLE_RATE), mix.size // 4)
+        if fade > 1:
+            ramp = np.linspace(0.0, 1.0, fade, dtype=np.float32)
+            mix[:fade] *= ramp
+            mix[-fade:] *= ramp[::-1]
+
+        if has_dyn_p1:
+            digest = hashlib.sha256(dyn_text.encode("utf-8")).hexdigest()[:10]
+            out_wav = self.cache_dir / f"p1_dyn_{digest}.wav"
+        else:
+            out_wav = self.cache_dir / f"part{p}_crowd_live.wav"
+
+        # Write to a unique temp file then atomically replace so pygame never hits a partial file
+        tmp_wav = self.cache_dir / f".tmp_{threading.get_ident()}_{random.randint(1000, 9999)}.wav"
+        pcm_i16 = np.clip(mix * 32767.0, -32768, 32767).astype(np.int16)
+        with wave.open(str(tmp_wav), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(CROWD_SAMPLE_RATE)
+            wf.writeframes(pcm_i16.tobytes())
+        try:
+            tmp_wav.replace(out_wav)
+        except OSError:
+            # If out_wav is currently open by pygame, return the fresh temp file instead
+            return tmp_wav
+
+        return out_wav
 
     def prefetch_parts_async(self, parts: List[int], part1_texts: Optional[List[str]] = None) -> None:
-        """Warm up TTS clip cache in the background so live 65s mixing is instant."""
+        """Warm up TTS clip cache in the background without ever blocking the exam timer."""
         def _worker() -> None:
             if 1 in parts and part1_texts:
                 for txt in part1_texts:

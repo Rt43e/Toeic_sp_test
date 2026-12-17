@@ -17,7 +17,7 @@ from core.exam_loader import (
     import_exam_source,
     list_exam_sets,
 )
-from core.models import ExamMode, ExamSet
+from core.models import PART_INFOS, ExamMode, ExamSet
 from ui.ets_widgets import ETSHeaderBar
 
 
@@ -357,6 +357,32 @@ class HomeView(tk.Frame):
         )
         self.crowd_preview_btn.pack(side="right")
 
+        # Pre-generate all TTS & crowd noise caches upfront
+        cache_row = ctk.CTkFrame(right_card, fg_color="transparent")
+        cache_row.pack(fill="x", padx=20, pady=(0, 6))
+
+        self.precache_btn = ctk.CTkButton(
+            cache_row,
+            text="⚡ 사전 캐시 생성 (TTS + 배경소음 전체)",
+            height=34,
+            fg_color="#0F766E",
+            hover_color="#0D9488",
+            command=self._start_precache,
+        )
+        self.precache_btn.pack(fill="x")
+
+        self.precache_status_lbl = ctk.CTkLabel(
+            right_card,
+            text="",
+            font=("Malgun Gothic", 10),
+            text_color="#4B5563",
+        )
+        self.precache_status_lbl.pack(anchor="w", padx=22, pady=(0, 4))
+
+        self.precache_bar = ctk.CTkProgressBar(right_card, height=6, progress_color="#0F766E", fg_color="#E5E7EB")
+        self.precache_bar.set(0.0)
+        self.precache_bar.pack(fill="x", padx=20, pady=(0, 8))
+
         # Big Start Exam Button
         self.start_btn = ctk.CTkButton(
             right_card,
@@ -418,6 +444,71 @@ class HomeView(tk.Frame):
                 self.after(0, lambda: self.crowd_preview_btn.configure(state="normal", text="■ 정지", fg_color="#DC2626"))
             else:
                 self.after(0, lambda: self.crowd_preview_btn.configure(state="normal", text="🔊 미리듣기", fg_color="#B45309"))
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def _start_precache(self) -> None:
+        exam = self.selected_exam
+        self.precache_btn.configure(state="disabled", text="⏳ 캐시 생성 중...")
+        self.precache_bar.set(0.02)
+        self.precache_status_lbl.configure(text="TTS 및 배경 소음 캐시 생성을 시작합니다...")
+
+        def _update(done: int, total: int, msg: str) -> None:
+            frac = done / max(1, total)
+            self.after(0, lambda: (self.precache_bar.set(frac), self.precache_status_lbl.configure(text=msg)))
+
+        def _worker() -> None:
+            try:
+                tasks: List[tuple[str, Callable[[], object]]] = []
+
+                # 1. Exam cues & Part 1~5 Directions
+                for cue in ("Begin preparing now.", "Begin speaking now.", "Begin reading the information now."):
+                    tasks.append((f"안내 멘트 생성 중: {cue}", lambda c=cue: self.tts_manager.synthesize(c)))
+                for p_num, p_info in PART_INFOS.items():
+                    dir_txt = f"{p_info.header_title}. Directions. {p_info.directions}"
+                    tasks.append((f"Part {p_num} Directions 생성 중...", lambda t=dir_txt: self.tts_manager.synthesize(t)))
+
+                # 2. Selected exam questions TTS
+                if exam is not None:
+                    if exam.part3_intro.strip():
+                        tasks.append(("Part 3 상황 설명 TTS 생성 중...", lambda t=exam.part3_intro.strip(): self.tts_manager.synthesize(t)))
+                    for q_num in (1, 2, 5, 6, 7, 8, 9, 10, 11):
+                        qc = exam.questions.get(q_num)
+                        if qc and qc.text.strip():
+                            tasks.append((f"Q{q_num} TTS 생성 중...", lambda t=qc.text.strip(): self.tts_manager.synthesize(t)))
+                    # Part 1 dynamic same-passage crowd noise for Q1 & Q2
+                    for q_num in (1, 2):
+                        qc = exam.questions.get(q_num)
+                        if qc and qc.text.strip():
+                            tasks.append(
+                                (f"Part 1 (Q{q_num}) 시험장 배경 소음 믹싱 중...", lambda t=qc.text.strip(): self.crowd_noise_manager.get_crowd_audio(1, question_text=t))
+                            )
+
+                # 3. Part 1~5 crowd noise pools (65s each)
+                for p_num in (1, 2, 3, 4, 5):
+                    tasks.append((f"Part {p_num} 배경 소음(65초) 생성 중...", lambda p=p_num: self.crowd_noise_manager.get_crowd_audio(p)))
+
+                total = len(tasks)
+                for idx, (label, fn) in enumerate(tasks, start=1):
+                    _update(idx - 1, total, f"({idx}/{total}) {label}")
+                    fn()
+
+                self.after(
+                    0,
+                    lambda: (
+                        self.precache_bar.set(1.0),
+                        self.precache_status_lbl.configure(text=f"✅ 사전 캐시 생성 완료! (총 {total}개 항목 저장됨)"),
+                        self.precache_btn.configure(state="normal", text="⚡ 사전 캐시 생성 (TTS + 배경소음 전체)"),
+                    ),
+                )
+            except Exception as exc:
+                self.after(
+                    0,
+                    lambda: (
+                        self.precache_status_lbl.configure(text=f"오류 발생: {exc}"),
+                        self.precache_btn.configure(state="normal", text="⚡ 사전 캐시 생성 (TTS + 배경소음 전체)"),
+                    ),
+                )
 
         threading.Thread(target=_worker, daemon=True).start()
 

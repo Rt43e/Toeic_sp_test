@@ -18,6 +18,7 @@ class AudioPlayer:
         self._volume = 0.85
         self._crowd_volume = 0.35
         self._crowd_channel = None
+        self._crowd_sound = None
         self._initialized = False
         self._beep_start_path = self.cache_dir / "beep_start.wav"
         self._beep_end_path = self.cache_dir / "beep_end.wav"
@@ -29,6 +30,8 @@ class AudioPlayer:
             return
         try:
             pygame.mixer.init(frequency=24000, size=-16, channels=1, buffer=1024)
+            pygame.mixer.set_num_channels(8)
+            pygame.mixer.set_reserved(2)  # Channel 0: beeps, Channel 1: crowd noise
             pygame.mixer.music.set_volume(self._volume)
             self._initialized = True
         except Exception:
@@ -92,9 +95,11 @@ class AudioPlayer:
         self.stop_crowd_noise()
         try:
             snd = pygame.mixer.Sound(str(wav_path))
+            snd.set_volume(1.0)
             ch = pygame.mixer.Channel(1)
             ch.set_volume(self._crowd_volume)
             ch.play(snd, loops=-1)
+            self._crowd_sound = snd
             self._crowd_channel = ch
             return True
         except Exception:
@@ -121,6 +126,7 @@ class AudioPlayer:
             except Exception:
                 pass
             self._crowd_channel = None
+        self._crowd_sound = None
 
     def play_beep(self, kind: str = "start") -> None:
         if not self._initialized:
@@ -129,7 +135,7 @@ class AudioPlayer:
         try:
             snd = pygame.mixer.Sound(str(path))
             snd.set_volume(self._volume)
-            snd.play()
+            pygame.mixer.Channel(0).play(snd)
         except Exception:
             pass
 

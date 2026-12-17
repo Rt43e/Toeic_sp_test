@@ -183,18 +183,32 @@ class ExamEngine:
         if recording_path is not None:
             self.recorder.start_recording(recording_path)
 
-        crowd_started = False
+        # Start crowd noise NON-BLOCKING so the timer ALWAYS ticks down immediately!
+        crowd_cancel = threading.Event()
+        crowd_active = False
         if (
             crowd_part_num is not None
             and self.crowd_noise_enabled
             and self.crowd_noise_manager is not None
         ):
-            crowd_wav = self.crowd_noise_manager.get_crowd_audio(
+            instant_wav = self.crowd_noise_manager.get_existing_crowd_audio(
                 crowd_part_num,
                 question_text=crowd_question_text,
             )
-            if crowd_wav:
-                crowd_started = self.player.start_crowd_noise(crowd_wav)
+            if instant_wav:
+                crowd_active = self.player.start_crowd_noise(instant_wav)
+            else:
+                # Build in background and fade in as soon as ready (never freezing timer!)
+                def _start_when_ready() -> None:
+                    wav = self.crowd_noise_manager.get_crowd_audio(
+                        crowd_part_num,
+                        question_text=crowd_question_text,
+                    )
+                    if wav and not crowd_cancel.is_set() and not self._stop_event.is_set():
+                        self.player.start_crowd_noise(wav)
+
+                threading.Thread(target=_start_when_ready, daemon=True).start()
+                crowd_active = True
 
         remaining = float(seconds)
         last_tick = time.monotonic()
@@ -203,11 +217,11 @@ class ExamEngine:
                 if self._stop_event.is_set() or self._skip_event.is_set():
                     break
                 if self._pause_event.is_set():
-                    if crowd_started:
+                    if crowd_active:
                         self.player.pause_crowd_noise()
                     while self._pause_event.is_set() and not self._stop_event.is_set():
                         time.sleep(0.05)
-                    if crowd_started and not self._stop_event.is_set():
+                    if crowd_active and not self._stop_event.is_set():
                         self.player.unpause_crowd_noise()
                     last_tick = time.monotonic()
                     continue
@@ -219,7 +233,8 @@ class ExamEngine:
                 self._emit()
                 time.sleep(0.05)
         finally:
-            if crowd_started:
+            crowd_cancel.set()
+            if crowd_active:
                 self.player.stop_crowd_noise()
             if recording_path is not None:
                 saved = self.recorder.stop_recording()
